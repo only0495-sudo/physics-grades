@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物理成績查詢｜林口高中</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#142f41;font:16px/1.55 "Microsoft JhengHei",sans-serif}
+header,main,footer{width:min(1010px,90%);margin:auto}header,footer,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:30px 0;border-bottom:1px solid #d5dfe0}strong{display:flex;align-items:center;gap:12px;letter-spacing:1px}small,footer,.note{font-size:14px;color:#546a76}main{margin:clamp(35px,9vh,100px) auto 30px}article{background:white;border-radius:23px;overflow:hidden;box-shadow:0 16px 55px #21384b10}
+#login{display:grid;grid-template-columns:46% 54%}aside{position:relative;background:#103348;color:white;padding:49px 43px;min-height:505px}aside svg{width:100%;position:absolute;bottom:0;left:0}
+.eyebrow{letter-spacing:3px;font:600 12px Arial;letter-spacing:3px;color:#82dfcb}
+h1{font-size:clamp(30px,3vw,40px);letter-spacing:2px;margin:17px 0 6px}aside p{margin:0;color:#c2d6df;letter-spacing:1px}
+form,#result{padding:46px 11%}h2{margin:0 0 7px;font-size:25px}p{margin:0 0 28px}
+label{display:block;flex:1;min-width:0;font-size:15px;font-weight:bold;margin-bottom:21px}input,select,button{font:inherit;font-size:16px;width:100%;border-radius:10px;border:1px solid #cad6db;padding:13px;background:#fbfcfd;color:inherit;margin-top:8px;font-weight:400;height:52px}
+:focus-visible{outline:3px solid #52bbac;outline-offset:2px}button{background:#076d63;color:white;border:0;cursor:pointer;font-weight:bold;letter-spacing:2px}button:hover{background:#075a54}button:disabled{opacity:.55}button span{float:right;margin-right:6px}#message{color:#a33b27;font-size:14px;margin:12px 0 0;min-height:22px}
+[hidden]{display:none!important}footer{padding-bottom:26px;font-size:13px}#exit{width:auto;margin:0;padding:8px 16px;height:auto;letter-spacing:0;font-size:14px}#result{padding:36px 6%}h3{color:#076d63;font-size:17px;margin:25px 0 5px}section .row{border-bottom:1px solid #e1e9ea;padding:13px 0}b{font:600 21px Arial;color:#103348}#live{margin:10px 0}#live:before{content:"";display:inline-block;border-radius:50%;width:8px;height:8px;background:#149485;margin-right:8px}#live.off:before{background:#be6b27}
+@media(max-width:760px){header{padding:19px 0;font-size:14px}header small{font-size:12px}main{margin:24px auto 16px}#login{grid-template-columns:1fr}aside{min-height:155px;padding:26px 23px}aside svg{width:40%;left:auto;right:0;opacity:.6}aside h1{font-size:26px;margin:8px 0}aside p{font-size:13px}form,#result{padding:24px}h2{font-size:21px}footer{flex-wrap:wrap;gap:4px}.note{font-size:13px}}
+#exit{flex:none;white-space:nowrap}#who{display:flex;flex-direction:column;gap:3px}#who small{font-weight:400}
+@media(max-width:430px){#exit{padding:8px 10px}#live{font-size:12px}aside svg{width:33%}}
+</style></head><body>
+<header><strong><svg width="34" height="34" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#103348"/><g fill="none" stroke="#96e5d1" stroke-width="1.6"><ellipse cx="18" cy="18" rx="14" ry="5" transform="rotate(-38 18 18)"/><ellipse cx="18" cy="18" rx="14" ry="5" transform="rotate(38 18 18)"/></g><circle cx="18" cy="18" r="2.6" fill="#ffcf75"/></svg>林口高中</strong><small>115 學年度　第 1 學期</small></header>
+<main><article id="login"><aside><div class="eyebrow">PHYSICS</div><h1>物理成績查詢</h1><p>平時成績　／　段考　／　小考</p>
+<svg viewBox="0 0 460 300" aria-hidden="true"><defs><pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><circle r="1.3" cx="1.5" cy="1.5" fill="#618499"/></pattern><radialGradient id="ball" cx=".32" cy=".25" r=".78"><stop stop-color="#fff2af"/><stop offset="1" stop-color="#f2a744"/></radialGradient></defs><rect width="460" height="300" fill="url(#grid)" opacity=".48"/>
+<path d="M0 249H460M53 300V32" fill="none" stroke="#648598"/><path d="M53 249Q237 -143 421 249" fill="none" stroke="#80dec9" stroke-width="2" stroke-dasharray="6 6"/><path d="M53 249Q108 132 163 85" stroke="#80dec9" stroke-width="3" fill="none"/><path d="M163 85V249M53 85H163" fill="none" stroke="#aac7d1" stroke-dasharray="3 5"/><path d="M163 85L247 13l-5 15m5-15-16 3" stroke="#fff1bf" fill="none" stroke-width="2"/><g fill="#83dbc9"><circle cx="53" cy="249" r="5"/><circle cx="237" cy="53" r="4"/><circle cx="329" cy="102" r="4"/><circle cx="421" cy="249" r="5"/></g><circle cx="163" cy="85" r="15" fill="url(#ball)"/><text x="252" y="30" font-family="Georgia" font-style="italic" font-size="21" fill="#ffde95">v</text></svg></aside>
+<form id="form" autocomplete="off"><h2>學生資料</h2><p class="note">請輸入本學期的班級、座號與姓名。</p>
+<div class="row"><label>班級<select required name="room" id="room"><option value="">選擇班級</option></select></label><label>座號<input name="seat" inputmode="numeric" placeholder="例如 05" maxlength="3" required pattern="[0-9０-９]{1,3}"></label></div>
+<label>姓名<input name="student" placeholder="請輸入完整姓名" maxlength="32" required></label>
+<button id="submit" disabled>查詢成績<span>→</span></button><div role="alert" id="message"></div></form></article>
+<article id="result" hidden><div class="bar"><h2 id="who"></h2><button id="exit">結束查詢</button></div><div id="live" role="status" class="note"></div><div id="scores"></div></article></main>
+<footer><span>成績由老師更新，空白欄位不計為零分。</span><span>使用共用裝置時，請記得結束查詢。</span></footer>
+<script>
+const $=id=>document.getElementById(id)
+let token='',busy=false,version='',expiry
+const hosted=location.hostname==='only0495-sudo.github.io'
+let apiBase='',lastCheck=0
+async function locate(){
+ if(!hosted||Date.now()-lastCheck<15000)return
+ lastCheck=Date.now()
+ const r=await fetch('./connection.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(8000)})
+ const url=(await r.json()).url
+ if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url))throw Error()
+ apiBase=url
+}
+async function request(path,body){
+ if(hosted&&!apiBase)await locate()
+ if(hosted&&!apiBase)throw Error()
+ const r=await fetch(apiBase+'/'+path,{signal:AbortSignal.timeout(9000),cache:'no-store',referrerPolicy:'no-referrer',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
+ if(!r.ok)throw r.status
+ return r.json()
+}
+async function init(){
+ if(location.protocol==='file:'){
+   $('message').replaceChildren('請先雙擊「本機預覽.cmd」，再使用自動開啟的網頁。',Object.assign(document.createElement('a'),{href:'http://127.0.0.1:8765/',textContent:'前往本機查詢'}))
+   return
+ }
+ try{for(const c of await request('classes'))$('room').add(new Option(c+' 班',c));$('submit').disabled=false;$('message').textContent=''}
+ catch(e){apiBase='';$('message').textContent=e===503?'成績冊讀取中。若持續未載入，請老師確認 G 槽已連線。':location.hostname==='127.0.0.1'?'本機服務未連線，請雙擊「本機預覽.cmd」並保持視窗開啟。':'查詢服務暫時無法連線，正在重試。';setTimeout(init,hosted?5000:2000)}
+}
+function end(msg=''){
+ if(token)request('logout',{token}).catch(()=>{})
+ token=version='';clearTimeout(expiry);$('result').hidden=true;$('login').hidden=false;$('scores').replaceChildren();$('who').textContent='';$('form').reset();$('message').textContent=msg
+}
+function el(tag,txt,cls=''){const e=document.createElement(tag);e.textContent=txt;e.className=cls;return e}
+function render(d){
+ token=d.token;$('result').hidden=false;$('login').hidden=true
+ $('who').replaceChildren(el('small',d.room+' 班　'+d.seat+' 號'),el('span',d.student))
+ $('live').className='note';$('live').textContent='自動更新中　資料讀取時間 '+d.stamp
+ if(version===JSON.stringify(d.grades))return
+ version=JSON.stringify(d.grades);$('scores').replaceChildren()
+ for(const [name,items] of Object.entries(d.grades)){
+ const sec=el('section','');sec.append(el('h3',name))
+ if(!Object.keys(items).length)sec.append(el('div',name==='小考成績'?'尚無小考紀錄':'尚無紀錄','note'))
+ for(const [key,val] of Object.entries(items)){
+ const row=el('div','','row');row.append(el('span',key),val==null?el('span','尚未登錄','note'):el('b',val));sec.append(row)}
+ $('scores').append(sec)}
+}
+$('form').onsubmit=async e=>{
+ e.preventDefault();$('submit').disabled=true;$('message').textContent=''
+ try{render(await request('query',Object.fromEntries(new FormData(e.target))));e.target.reset();expiry=setTimeout(()=>end('查詢已逾時，請重新輸入。'),900000);window.scrollTo(0,0)}
+ catch(err){if(!err.status&&typeof err!=='number')apiBase='';$('message').textContent=err===403?'資料不符，請確認班級、座號與姓名。':err===429?'嘗試次數過多，請稍候一分鐘再查。':'目前無法讀取成績，請稍後再試。'}
+ finally{$('submit').disabled=false}
+}
+async function update(){
+ if(!token||busy||document.hidden)return
+ const t=token;busy=true
+ try{const d=await request('update',{token:t});if(token===t)render(d)}
+ catch(e){if(token===t){if(e===401)end('請重新查詢。');else{$('live').textContent='同步中斷，以下為上次資料。正在重試。';$('live').className='note off'}}}
+ finally{busy=false}
+}
+$('exit').onclick=()=>end();window.onpagehide=()=>end();document.onvisibilitychange=update;setInterval(update,2000);init()
+</script></body></html>
